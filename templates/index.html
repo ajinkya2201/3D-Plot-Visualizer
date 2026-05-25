@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>3D Plot Visualizer</title>
+</head>
+
+<body>
+
+    <h1>Upload CSV File</h1>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="file">
+
+        <button type="submit">
+            Upload
+        </button>
+
+    </form>
+
+    <hr>
+
+    {% if columns %}
+    <h2>Select Axes</h2>
+
+    <form action="/plot" method="POST">
+        <input type="hidden" name="filename" value="{{filename}}">
+
+        <label>X-Axis:</label>
+        <select name="x_axis">
+            {% for column in columns %}
+            <option value="{{column}}">
+                {{column}}
+            </option>
+
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Y-Axis:</label>
+        <select name="y_axis">
+            {% for column in columns %}
+            <option value="{{column}}">
+                {{column}}
+            </option>
+
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Z-Axis:</label>
+        <select name="z_axis">
+            {% for column in columns %}
+            <option value="{{column}}">
+                {{column}}
+            </option>
+
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Plot Type:</label>
+        <select name="plot_type">
+            <option value="scatter">
+                Scatter Plot
+            </option>
+        
+            <option value="line">
+                Line Plot
+            </option>
+        
+            <option value="surface">
+                Surface Plot
+            </option>
+
+        </select>
+        <br><br>
+
+        <label>Graph Title:</label>
+
+            <input type="text" name="graph_title">
+
+            <br><br>
+
+
+        <label>Marker Size:</label>
+
+            <input type="number" name="marker_size" value="5">
+            
+            <br><br>
+
+        <label>Color Column:</label>
+
+            <select name="color_column">
+            
+                {% for column in columns %}
+            
+                <option value="{{ column }}">
+                    {{ column }}
+                </option>
+            
+                {% endfor %}
+            
+            </select>
+            
+            <br><br>
+
+        <button type="submit">Generate plot
+
+        </button>
+
+    </form>
+    {% endif %}
+
+    <hr>
+
+
+
+    {% if graph_html %}
+        {{graph_html | safe}}
+    {% endif %}
+
+</body>
+
+</html>
